@@ -13,8 +13,25 @@
     .pfp-wrap{position:relative;width:100px;height:100px;margin:0 auto 16px}
     .ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#ef4444,#7f1d1d,#dc2626,#450a0a,#ef4444);animation:spin 6s linear infinite;filter:blur(2px)}
     @keyframes spin{to{transform:rotate(360deg)}}
+    .pfp-fb{display:none;position:absolute;inset:0;border-radius:50%;background:#1a0508;border:2px solid #0c0406;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fca5a5}
     .pfp{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #0c0406}
-    h1{font-size:28px;font-weight:800;background:linear-gradient(180deg,#fff 30%,#fca5a5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+
+    /* NAME: shimmer + glitch */
+    h1{position:relative;display:inline-block;font-size:28px;font-weight:800;margin-bottom:4px;
+      background:linear-gradient(110deg,#fff 0%,#fca5a5 35%,#fff 50%,#fca5a5 65%,#fff 100%);
+      background-size:250% 100%;
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+      animation:shimmer 3.5s linear infinite}
+    @keyframes shimmer{from{background-position:150% 0}to{background-position:-100% 0}}
+    h1::before,h1::after{content:attr(data-text);position:absolute;inset:0;opacity:0;
+      -webkit-text-fill-color:currentColor;background:none}
+    h1::before{color:#ef4444}
+    h1::after{color:#7f1d1d}
+    h1.glitch::before{animation:g1 .35s steps(2) 1}
+    h1.glitch::after{animation:g2 .35s steps(2) 1}
+    @keyframes g1{0%{opacity:.9;transform:translate(-3px,1px);clip-path:inset(0 0 55% 0)}50%{opacity:.9;transform:translate(3px,-1px);clip-path:inset(40% 0 20% 0)}100%{opacity:0;transform:translate(0);clip-path:inset(0)}}
+    @keyframes g2{0%{opacity:.9;transform:translate(3px,-1px);clip-path:inset(55% 0 0 0)}50%{opacity:.9;transform:translate(-3px,1px);clip-path:inset(15% 0 45% 0)}100%{opacity:0;transform:translate(0);clip-path:inset(0)}}
+
     .sub{color:#fca5a5;opacity:.8;font-size:13px;margin-bottom:24px}
     .links{display:flex;flex-direction:column;gap:12px}
     .row{display:flex;gap:8px}
@@ -25,33 +42,94 @@
     .hand{font-size:12px;color:#fca5a5;opacity:.9;margin-top:2px}
     .arr{font-size:18px;color:#f87171;font-weight:700}
     button.cp{padding:0 14px;height:58px;border-radius:16px;background:rgba(220,38,38,.16);border:1px solid rgba(239,68,68,.35);color:#fca5a5;font-size:12px;font-weight:600;cursor:pointer}
+
+    /* TAP TO ENTER */
+    #enter{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(5,1,2,.96);cursor:pointer;transition:opacity .6s ease,visibility .6s ease;-webkit-tap-highlight-color:transparent}
+    #enter.hide{opacity:0;visibility:hidden}
+    #enter .t{font-size:20px;font-weight:700;letter-spacing:.5px;color:#fca5a5;animation:pulse 1.8s ease-in-out infinite}
+    #enter .s{font-size:12px;color:#fca5a5;opacity:.5}
+    @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1;text-shadow:0 0 18px #dc2626}}
+
+    /* ANIMATED BORDER */
+    @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+    .card{border-color:rgba(239,68,68,.15)}
+    .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;
+      background:conic-gradient(from var(--a),transparent 0%,#ef4444 12%,#fca5a5 18%,#dc2626 26%,transparent 40%,transparent 60%,#7f1d1d 72%,#ef4444 80%,transparent 92%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+      mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+      animation:bor 5s linear infinite;z-index:0}
+    .card>*{position:relative;z-index:1}
+    @keyframes bor{to{--a:360deg}}
+
+    /* CURSOR DOT (mouse only) */
+    #dot{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #ef4444;box-shadow:0 0 14px #dc2626;pointer-events:none;z-index:20;opacity:0;transition:opacity .2s}
+
+    @media (prefers-reduced-motion:reduce){h1,#enter .t,.ring,.card::before{animation:none}}
   </style>
 </head>
 <body>
+  <div id="enter"><div class="t">tap to enter</div><div class="s">☾ Mani</div></div>
+
   <div class="overlay"></div>
   <canvas id="c"></canvas>
+  <div id="dot"></div>
   <div class="card">
-    <div class="pfp-wrap"><div class="ring"></div><img class="pfp" src="IMG_5551.jpeg" alt="Mani"/></div>
-    <h1>Mani</h1>
+    <div class="pfp-wrap"><div class="ring"></div><img class="pfp" id="pfp" src="IMG_5551.jpeg?v=2" alt="Mani"/><div class="pfp-fb" id="pfpfb">M</div></div>
+    <h1 id="name" data-text="Mani">Mani</h1>
     <div class="sub">☾ m.manisd.workers.dev</div>
     <div class="links">
       <div class="row"><a class="btn" id="lnk-rbx" target="_blank" rel="noopener"><div class="left"><span class="plat">Roblox</span><span class="hand">@imtheonlyoneboi09</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'imtheonlyoneboi09')">Copy</button></div>
       <div class="row"><a class="btn" id="lnk-ig" target="_blank" rel="noopener"><div class="left"><span class="plat">Instagram</span><span class="hand">@mani.sdd</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'mani.sdd')">Copy</button></div>
       <div class="row"><a class="btn" id="lnk-sc" target="_blank" rel="noopener"><div class="left"><span class="plat">Snapchat</span><span class="hand">@mani.da</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'mani.da')">Copy</button></div>
+      <div class="row"><a class="btn" id="lnk-sp" target="_blank" rel="noopener"><div class="left"><span class="plat">Spotify</span><span class="hand">@mani.sd</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'mani.sd')">Copy</button></div>
     </div>
   </div>
+
   <script>
     const p = "https://";
     document.getElementById("lnk-rbx").href = p + "www.roblox" + ".com/users/3567292325/profile";
     document.getElementById("lnk-ig").href = p + "www.instagram" + ".com/mani.sdd";
+    document.getElementById("lnk-sp").href = "https://open.spotify.com/user/mani.sd";
     document.getElementById("lnk-sc").href = p + "www.snapchat" + ".com/add/mani.da";
 
     function cp(b,t){navigator.clipboard.writeText(t);b.textContent='✓';setTimeout(()=>b.textContent='Copy',1400)}
+
+    document.getElementById('pfp').addEventListener('error',function(){this.style.display='none';document.getElementById('pfpfb').style.display='flex';console.log('PFP FAILED TO LOAD: check IMG_5551.jpeg name/location')});
+    // ---- Tap to enter ----
+    const enter = document.getElementById('enter');
+    enter.addEventListener('click', ()=>{
+      enter.classList.add('hide');
+      glitchName();
+    });
+
+    // ---- Name glitch (random + on tap) ----
+    const nameEl = document.getElementById('name');
+    function glitchName(){
+      nameEl.classList.remove('glitch');
+      void nameEl.offsetWidth;
+      nameEl.classList.add('glitch');
+    }
+    nameEl.addEventListener('click', glitchName);
+    setInterval(()=>{ if (Math.random() < 0.6) glitchName(); }, 4000);
+
+    // ---- Petals ----
     const cv=document.getElementById('c'),cx=cv.getContext('2d');let w,h,ls=[];
     function rz(){w=cv.width=innerWidth;h=cv.height=innerHeight}addEventListener('resize',rz);rz();
     const cl=['#dc2626','#ef4444','#b91c1c','#f87171','#991b1b'];
     for(let i=0;i<36;i++)ls.push({x:Math.random()*w,y:Math.random()*h,s:Math.random()*6+4,vy:Math.random()*1.1+.45,vx:Math.random()*.8-.2,sw:Math.random()*6.28,sp:Math.random()*.03+.01,r:Math.random()*6.28,rs:(Math.random()-.5)*.04,c:cl[i%5],a:Math.random()*.55+.35});
-    function loop(){cx.clearRect(0,0,w,h);for(const l of ls){l.sw+=l.sp;l.x+=l.vx+Math.sin(l.sw)*.6;l.y+=l.vy;l.r+=l.rs;if(l.y>h+15){l.y=-15;l.x=Math.random()*w}if(l.x>w+15)l.x=-15;if(l.x<-15)l.x=w+15;cx.save();cx.translate(l.x,l.y);cx.rotate(l.r);cx.globalAlpha=l.a;cx.fillStyle=l.c;cx.shadowBlur=8;cx.shadowColor='#dc2626';cx.beginPath();cx.moveTo(0,-l.s);cx.quadraticCurveTo(l.s*.8,0,0,l.s);cx.quadraticCurveTo(-l.s*.8,0,0,-l.s);cx.fill();cx.restore()}requestAnimationFrame(loop)}loop();
+    const sparks=[];
+    function spark(x,y){for(let i=0;i<2;i++)sparks.push({x,y,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6+.4,life:1,s:Math.random()*3+1.5})}
+    let lastT=0;
+    addEventListener('pointermove',e=>{const n=performance.now();if(n-lastT<16)return;lastT=n;spark(e.clientX,e.clientY);
+      if(e.pointerType==='mouse'){dot.style.opacity=1;dot.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'}});
+    addEventListener('pointerdown',e=>{for(let i=0;i<10;i++)spark(e.clientX,e.clientY)});
+    document.addEventListener('mouseleave',()=>dot.style.opacity=0);
+    const dot=document.getElementById('dot');
+    function loop(){cx.clearRect(0,0,w,h);
+      for(let i=sparks.length-1;i>=0;i--){const q=sparks[i];q.x+=q.vx;q.y+=q.vy;q.life-=.03;if(q.life<=0){sparks.splice(i,1);continue}cx.globalAlpha=q.life;cx.fillStyle='#ef4444';cx.shadowBlur=10;cx.shadowColor='#dc2626';cx.beginPath();cx.arc(q.x,q.y,q.s*q.life,0,6.28);cx.fill()}
+      for(const l of ls){l.sw+=l.sp;l.x+=l.vx+Math.sin(l.sw)*.6;l.y+=l.vy;l.r+=l.rs;if(l.y>h+15){l.y=-15;l.x=Math.random()*w}if(l.x>w+15)l.x=-15;if(l.x<-15)l.x=w+15;cx.save();cx.translate(l.x,l.y);cx.rotate(l.r);cx.globalAlpha=l.a;cx.fillStyle=l.c;cx.shadowBlur=8;cx.shadowColor='#dc2626';cx.beginPath();cx.moveTo(0,-l.s);cx.quadraticCurveTo(l.s*.8,0,0,l.s);cx.quadraticCurveTo(-l.s*.8,0,0,-l.s);cx.fill();cx.restore()}
+      requestAnimationFrame(loop)}
+    loop();
   </script>
 </body>
 </html>
