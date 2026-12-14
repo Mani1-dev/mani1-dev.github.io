@@ -30,21 +30,15 @@
       backdrop-filter: blur(16px);
       box-shadow: 0 24px 70px rgba(185, 28, 28, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .moon-avatar {
-      width: 88px;
-      height: 88px;
+    .pfp {
+      width: 96px;
+      height: 96px;
       margin: 0 auto 18px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 58%, #3b070b 100%);
-      border: 2px solid rgba(248, 113, 113, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      object-fit: cover;
+      border: 2px solid rgba(248, 113, 113, 0.6);
       box-shadow: 0 0 35px rgba(220, 38, 38, 0.55);
+      display: block;
     }
     h1 {
       font-size: 26px;
@@ -108,7 +102,7 @@
 </head>
 <body>
   <div class="card">
-    <div class="moon-avatar">M</div>
+    <img class="pfp" src="IMG_5551.jpeg" alt="Mani" />
     <h1>Mani</h1>
     <div class="subtitle">m.manisd.workers.dev</div>
 
