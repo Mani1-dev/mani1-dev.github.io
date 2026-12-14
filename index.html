@@ -11,59 +11,131 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top, #1e2235, #0d0f17);
+      background:
+        radial-gradient(circle at 75% 12%, rgba(220, 38, 38, 0.45) 0%, rgba(127, 29, 29, 0.22) 28%, transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(153, 27, 27, 0.25) 0%, transparent 50%),
+        linear-gradient(180deg, #1b0508 0%, #090305 55%, #040203 100%);
       color: #ffffff;
       padding: 20px;
+      overflow-x: hidden;
     }
     .card {
       width: 100%;
-      max-width: 380px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 32px 24px;
+      max-width: 390px;
+      background: rgba(12, 4, 6, 0.82);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 26px;
+      padding: 36px 24px 28px;
       text-align: center;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 70px rgba(185, 28, 28, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .avatar {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 16px;
+    .moon-avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 18px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #5865F2, #9b59b6);
+      background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 58%, #3b070b 100%);
+      border: 2px solid rgba(248, 113, 113, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 34px;
-      font-weight: 700;
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 35px rgba(220, 38, 38, 0.55);
     }
-    h1 { font-size: 24px; margin-bottom: 6px; }
-    p { color: #a3a9c2; font-size: 14px; margin-bottom: 24px; }
-    .links { display: flex; flex-direction: column; gap: 12px; }
-    a {
-      display: block;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      color: #fca5a5;
+      opacity: 0.75;
+      font-size: 13px;
+      margin-bottom: 26px;
+      letter-spacing: 0.3px;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    a.btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.28);
       color: #ffffff;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      transition: background 0.2s, transform 0.15s;
+      transition: all 0.2s ease;
     }
-    a:hover { background: #5865F2; transform: translateY(-2px); }
+    a.btn:hover, a.btn:active {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border-color: #f87171;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(220, 38, 38, 0.45);
+    }
+    .btn-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .platform {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .handle {
+      font-size: 12px;
+      color: #fca5a5;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .arrow {
+      font-size: 18px;
+      color: #f87171;
+      font-weight: 700;
+    }
+    a.btn:hover .arrow { color: #ffffff; }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="avatar">M</div>
+    <div class="moon-avatar">M</div>
     <h1>Mani</h1>
-    <p>Welcome to my profile</p>
+    <div class="subtitle">m.manisd.workers.dev</div>
+
     <div class="links">
-      <a href="https://discord.com" target="_blank">Discord</a>
-      <a href="https://instagram.com" target="_blank">Instagram</a>
-      <a href="https://github.com" target="_blank">GitHub</a>
+      <a class="btn" href="https://roblox.com" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <span class="platform">Roblox</span>
+          <span class="handle">@imtheonlyoneboi09</span>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="btn" href="https://instagram.com" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <span class="platform">Instagram</span>
+          <span class="handle">@mani.sdd</span>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+
+      <a class="btn" href="https://snapchat.com" target="_blank" rel="noopener">
+        <div class="btn-left">
+          <span class="platform">Snapchat</span>
+          <span class="handle">@mani.da</span>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
     </div>
   </div>
 </body>
