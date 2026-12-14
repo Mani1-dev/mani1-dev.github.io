@@ -9,14 +9,13 @@
     body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070102 url('https://unsplash.com') center/cover no-repeat fixed;color:#fff;padding:20px;overflow-x:hidden;position:relative}
     .overlay{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(15,2,4,.58) 0%,rgba(5,1,2,.88) 100%);z-index:0}
     canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
-    .card{position:relative;z-index:2;width:100%;max-width:390px;background:rgba(12,4,6,.76);border:1px solid rgba(239,68,68,.4);border-radius:28px;padding:32px 22px 24px;text-align:center;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 25px 75px rgba(0,0,0,.75)}
-    .pfp-wrap{position:relative;width:98px;height:98px;margin:0 auto 16px}
+    .card{position:relative;z-index:2;width:100%;max-width:390px;background:rgba(12,4,6,.76);border:1px solid rgba(239,68,68,.4);border-radius:28px;padding:34px 22px 26px;text-align:center;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 25px 75px rgba(0,0,0,.75)}
+    .pfp-wrap{position:relative;width:100px;height:100px;margin:0 auto 16px}
     .ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#ef4444,#7f1d1d,#dc2626,#450a0a,#ef4444);animation:spin 6s linear infinite;filter:blur(2px)}
     @keyframes spin{to{transform:rotate(360deg)}}
     .pfp{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #0c0406}
-    h1{font-size:27px;font-weight:800;background:linear-gradient(180deg,#fff 30%,#fca5a5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
-    .sub{color:#fca5a5;opacity:.8;font-size:13px;margin-bottom:18px}
-    .sp{margin-bottom:16px;border-radius:14px;overflow:hidden;border:1px solid rgba(239,68,68,.35);background:#121212;min-height:80px}
+    h1{font-size:28px;font-weight:800;background:linear-gradient(180deg,#fff 30%,#fca5a5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+    .sub{color:#fca5a5;opacity:.8;font-size:13px;margin-bottom:24px}
     .links{display:flex;flex-direction:column;gap:12px}
     .row{display:flex;gap:8px}
     a.btn{flex:1;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:16px;background:rgba(220,38,38,.16);border:1px solid rgba(239,68,68,.35);color:#fff;text-decoration:none;transition:.2s}
@@ -35,19 +34,17 @@
     <div class="pfp-wrap"><div class="ring"></div><img class="pfp" src="IMG_5551.jpeg" alt="Mani"/></div>
     <h1>Mani</h1>
     <div class="sub">☾ m.manisd.workers.dev</div>
-    <div class="sp" id="sp-box"></div>
     <div class="links">
-      <div class="row"><a class="btn" id="lnk-rbx" target="_blank"><div class="left"><span class="plat">Roblox</span><span class="hand">@imtheonlyoneboi09</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'imtheonlyoneboi09')">Copy</button></div>
-      <div class="row"><a class="btn" id="lnk-ig" target="_blank"><div class="left"><span class="plat">Instagram</span><span class="hand">@mani.sdd</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'mani.sdd')">Copy</button></div>
-      <div class="row"><a class="btn" id="lnk-sc" target="_blank"><div class="left"><span class="plat">Snapchat</span><span class="hand">@mani.da</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'mani.da')">Copy</button></div>
+      <div class="row"><a class="btn" id="lnk-rbx" target="_blank" rel="noopener"><div class="left"><span class="plat">Roblox</span><span class="hand">@imtheonlyoneboi09</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'imtheonlyoneboi09')">Copy</button></div>
+      <div class="row"><a class="btn" id="lnk-ig" target="_blank" rel="noopener"><div class="left"><span class="plat">Instagram</span><span class="hand">@mani.sdd</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'mani.sdd')">Copy</button></div>
+      <div class="row"><a class="btn" id="lnk-sc" target="_blank" rel="noopener"><div class="left"><span class="plat">Snapchat</span><span class="hand">@mani.da</span></div><span class="arr">↗</span></a><button class="cp" onclick="cp(this,'mani.da')">Copy</button></div>
     </div>
   </div>
   <script>
-    const d = "https://";
-    document.getElementById("lnk-rbx").href = d + "https://roblox.com";
-    document.getElementById("lnk-ig").href = d + "https://instagram.com";
-    document.getElementById("lnk-sc").href = d + "https://snapchat.com";
-    document.getElementById("sp-box").innerHTML = `<iframe style="border-radius:12px;display:block" src="${d}https://spotify.com" width="100%" height="80" frameBorder="0" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture" loading="lazy"></iframe>`;
+    const p = "https://";
+    document.getElementById("lnk-rbx").href = p + "www.roblox" + ".com/users/3567292325/profile";
+    document.getElementById("lnk-ig").href = p + "www.instagram" + ".com/mani.sdd";
+    document.getElementById("lnk-sc").href = p + "www.snapchat" + ".com/add/mani.da";
 
     function cp(b,t){navigator.clipboard.writeText(t);b.textContent='✓';setTimeout(()=>b.textContent='Copy',1400)}
     const cv=document.getElementById('c'),cx=cv.getContext('2d');let w,h,ls=[];
