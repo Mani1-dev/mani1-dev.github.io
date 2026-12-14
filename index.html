@@ -12,38 +12,74 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 75% 12%, rgba(220, 38, 38, 0.45) 0%, rgba(127, 29, 29, 0.22) 28%, transparent 55%),
-        radial-gradient(circle at 20% 80%, rgba(153, 27, 27, 0.25) 0%, transparent 50%),
-        linear-gradient(180deg, #1b0508 0%, #090305 55%, #040203 100%);
+        radial-gradient(circle at 75% 10%, rgba(220, 38, 38, 0.5) 0%, rgba(127, 29, 29, 0.25) 30%, transparent 60%),
+        radial-gradient(circle at 20% 85%, rgba(153, 27, 27, 0.3) 0%, transparent 55%),
+        linear-gradient(180deg, #160306 0%, #070204 55%, #020102 100%);
       color: #ffffff;
       padding: 20px;
-      overflow-x: hidden;
+      overflow: hidden;
+      position: relative;
+    }
+    canvas#embers {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
     .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 390px;
-      background: rgba(12, 4, 6, 0.82);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 26px;
+      background: rgba(12, 4, 6, 0.78);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 28px;
       padding: 36px 24px 28px;
       text-align: center;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 24px 70px rgba(185, 28, 28, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 25px 75px rgba(185, 28, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pfp-wrap {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 18px;
+    }
+    .pfp-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ef4444, #7f1d1d, #dc2626, #450a0a, #ef4444);
+      animation: spinRing 6s linear infinite;
+      filter: blur(2px);
+    }
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
     }
     .pfp {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 18px;
+      position: relative;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(248, 113, 113, 0.6);
-      box-shadow: 0 0 35px rgba(220, 38, 38, 0.55);
+      border: 2px solid #0c0406;
       display: block;
     }
     h1 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      background: linear-gradient(180deg, #ffffff 30%, #fca5a5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 4px;
     }
     .subtitle {
@@ -51,30 +87,36 @@
       opacity: 0.75;
       font-size: 13px;
       margin-bottom: 26px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
     }
     .links {
       display: flex;
       flex-direction: column;
       gap: 13px;
     }
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     a.btn {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 18px;
+      padding: 14px 18px;
       border-radius: 16px;
-      background: rgba(220, 38, 38, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.28);
+      background: rgba(220, 38, 38, 0.13);
+      border: 1px solid rgba(239, 68, 68, 0.3);
       color: #ffffff;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
     }
     a.btn:hover, a.btn:active {
       background: linear-gradient(135deg, #dc2626, #991b1b);
       border-color: #f87171;
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(220, 38, 38, 0.45);
+      box-shadow: 0 10px 26px rgba(220, 38, 38, 0.45);
     }
     .btn-left {
       display: flex;
@@ -98,39 +140,117 @@
       font-weight: 700;
     }
     a.btn:hover .arrow { color: #ffffff; }
+    button.copy-btn {
+      padding: 0 14px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(220, 38, 38, 0.13);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button.copy-btn:hover, button.copy-btn:active {
+      background: rgba(220, 38, 38, 0.35);
+      color: #ffffff;
+      border-color: #f87171;
+    }
   </style>
 </head>
 <body>
+  <canvas id="embers"></canvas>
+
   <div class="card">
-    <img class="pfp" src="IMG_5551.jpeg" alt="Mani" />
+    <div class="pfp-wrap">
+      <div class="pfp-ring"></div>
+      <img class="pfp" src="IMG_5551.jpeg" alt="Mani" />
+    </div>
     <h1>Mani</h1>
-    <div class="subtitle">m.manisd.workers.dev</div>
+    <div class="subtitle">☾ m.manisd.workers.dev †</div>
 
     <div class="links">
-      <a class="btn" href="https://roblox.com" target="_blank" rel="noopener">
-        <div class="btn-left">
-          <span class="platform">Roblox</span>
-          <span class="handle">@imtheonlyoneboi09</span>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
+      <div class="link-row">
+        <a class="btn" href="https://roblox.com" target="_blank" rel="noopener">
+          <div class="btn-left">
+            <span class="platform">Roblox</span>
+            <span class="handle">@imtheonlyoneboi09</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+        <button class="copy-btn" onclick="copyText(this, 'imtheonlyoneboi09')">Copy</button>
+      </div>
 
-      <a class="btn" href="https://instagram.com" target="_blank" rel="noopener">
-        <div class="btn-left">
-          <span class="platform">Instagram</span>
-          <span class="handle">@mani.sdd</span>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
+      <div class="link-row">
+        <a class="btn" href="https://instagram.com" target="_blank" rel="noopener">
+          <div class="btn-left">
+            <span class="platform">Instagram</span>
+            <span class="handle">@mani.sdd</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+        <button class="copy-btn" onclick="copyText(this, 'mani.sdd')">Copy</button>
+      </div>
 
-      <a class="btn" href="https://snapchat.com" target="_blank" rel="noopener">
-        <div class="btn-left">
-          <span class="platform">Snapchat</span>
-          <span class="handle">@mani.da</span>
-        </div>
-        <span class="arrow">↗</span>
-      </a>
+      <div class="link-row">
+        <a class="btn" href="https://snapchat.com" target="_blank" rel="noopener">
+          <div class="btn-left">
+            <span class="platform">Snapchat</span>
+            <span class="handle">@mani.da</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+        <button class="copy-btn" onclick="copyText(this, 'mani.da')">Copy</button>
+      </div>
     </div>
   </div>
+
+  <script>
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text);
+      btn.textContent = '✓';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+    }
+
+    const canvas = document.getElementById('embers');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vy: -(Math.random() * 0.7 + 0.25),
+        vx: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.65 + 0.2
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(239, 68, 68, ${p.alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#ef4444';
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
 </body>
 </html>
